@@ -1,0 +1,6 @@
+.env
+.env
+.venv/
+__pycache__/
+tracker.db
+sample_match.json
