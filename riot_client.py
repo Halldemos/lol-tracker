@@ -33,6 +33,10 @@ def get_match_ids(puuid: str, count: int = 20) -> list[str]:
     url = f"{BASE_URL}/match/v5/matches/by-puuid/{puuid}/ids"
     return riot_get(url, params={"start": 0, "count": count})
 
+def get_match(match_id: str) -> dict:
+    url = f"{BASE_URL}/lol/match/v5/matches/{match_id}"
+    return riot_get(url)
+
 if __name__ == "__main__":
     GAME_NAME = "YourName"
     TAG_LINE = "EUNE"
@@ -46,7 +50,7 @@ if __name__ == "__main__":
 if not match_ids:
         raise SystemExit("Error: No match IDs found for the given PUUID. Please check the PUUID and try again.")
 
-latest_match = get_match_details(match_ids[0])
+latest_match = get_match(match_ids[0])
 
 with open("sample_match.json", "w", encoding="utf-8") as f:
     json.dump(latest_match, f, incident=2, ensure_ascii=False)
