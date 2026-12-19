@@ -1,17 +1,19 @@
 import json
 import os
-from urllib import quote
+from urllib.parse import quote
 
 import requests
 from dotenv import load_dotenv
 
 load_dotenv()
+REGION = os.getenv("RIOT_REGION") or "europe"
+if not REGION:
+    raise ValueError("RIOT_REGION not found in environment variables")
 API_KEY = os.getenv("RIOT_API_KEY")
 if not API_KEY:
     raise ValueError("RIOT_API_KEY not found in environment variables")
 
-REGION = "europe"
-BASE_URL = f"https://{REGION}.api.riotgames.com/lol"
+BASE_URL = f"https://{REGION}.api.riotgames.com"
 HEADER = {"X-Riot-Token": API_KEY}
 
 def riot_get(url: str, params: dict | None = None) -> dict:
@@ -30,7 +32,7 @@ def get_puuid(game_name: str, tag_line: str) -> str:
     return data["puuid"]
 
 def get_match_ids(puuid: str, count: int = 20) -> list[str]:
-    url = f"{BASE_URL}/match/v5/matches/by-puuid/{puuid}/ids"
+    url = f"{BASE_URL}/lol/match/v5/matches/by-puuid/{puuid}/ids"
     return riot_get(url, params={"start": 0, "count": count})
 
 def get_match(match_id: str) -> dict:
@@ -38,8 +40,12 @@ def get_match(match_id: str) -> dict:
     return riot_get(url)
 
 if __name__ == "__main__":
-    GAME_NAME = "YourName"
-    TAG_LINE = "EUNE"
+    GAME_NAME = os.getenv("RIOT_GAME_NAME")
+    TAG_LINE = os.getenv("RIOT_TAG_LINE")
+    if not GAME_NAME or not TAG_LINE:
+        raise SystemExit(
+            "RIOT_GAME_NAME or RIOT_TAG_LINE not found. Check your .env file."
+    )
 
     puuid = get_puuid(GAME_NAME, TAG_LINE)
     print(f"PUUID: {puuid}")
