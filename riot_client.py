@@ -59,7 +59,7 @@ if not match_ids:
 latest_match = get_match(match_ids[0])
 
 with open("sample_match.json", "w", encoding="utf-8") as f:
-    json.dump(latest_match, f, incident=2, ensure_ascii=False)
+    json.dump(latest_match, f, indent=2, ensure_ascii=False)
 
 print("match details saved to sample_match.json")
 
