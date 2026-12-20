@@ -142,7 +142,6 @@ if __name__ == "__main__":
     print("First insert (expect True):", save_match(sample_match))
     print("Second insert (expect False):", save_match(sample_match))
 
-    # Save your player row from .env without hardcoding your Riot ID
     game_name = os.getenv("RIOT_GAME_NAME")
     tag_line = os.getenv("RIOT_TAG_LINE")
     region = os.getenv("RIOT_REGION") or "europe"
@@ -160,7 +159,6 @@ if __name__ == "__main__":
             save_player(me["puuid"], game_name, tag_line, region)
             print(f"Saved player: {game_name}#{tag_line}")
 
-    # Verify what's stored in tracker.db
     conn = get_connection()
     try:
         player_count = conn.execute("SELECT COUNT(*) FROM players;").fetchone()[0]
