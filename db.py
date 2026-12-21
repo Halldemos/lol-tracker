@@ -135,6 +135,22 @@ def save_match(match_data: dict, conn: sqlite3.Connection | None = None) -> bool
     )
     return True
 
+def get_existing_match_ids(
+    match_ids: list[str], conn: sqlite3.Connection | None = None
+) -> set[str]:
+    if not match_ids:
+        return set()
+    if conn is None:
+        with db_session() as own_conn:
+            return get_existing_match_ids(match_ids, conn=own_conn)
+
+    placeholders = ",".join("?" for _ in match_ids)
+    rows = conn.execute(
+        f"SELECT match_id FROM matches WHERE match_id IN ({placeholders});",
+        match_ids,
+    ).fetchall()
+    return {row["match_id"] for row in rows}
+
 
 if __name__ == "__main__":
     init_db()
